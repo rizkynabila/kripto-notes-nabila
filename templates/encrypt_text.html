@@ -30,8 +30,8 @@
             {{ d.content }}
             </p>
             <button class="btn btn-outline-dark w-100 mt-2"
-                    onclick="showDecryptModal('{{ d.title }}', '{{ d.content }}')">
-            🔓 Dekripsi
+              onclick='showDecryptModal({{ d.title | tojson }}, {{ d.content | tojson }})'>
+               🔓 Dekripsi
             </button>
         </div>
         </div>
@@ -126,15 +126,15 @@
 <div id="snackbar">⚠️ Silakan login terlebih dahulu untuk mengakses fitur ini.</div>
 
 <script>
-  const requireLoginFlag = {{ 'true' if require_login else 'false' | tojson }};
+  const requireLoginFlag = {{ require_login | lower }};
 
-  const requireLogin = () => {
+  function requireLogin() {
     if (requireLoginFlag === true) {
       const snackbar = document.getElementById("snackbar");
       snackbar.className = "show";
       setTimeout(() => snackbar.className = snackbar.className.replace("show", ""), 3000);
     }
-  };
+  }
 
   const showPinPopup = () => {
     if (requireLoginFlag === true) {
